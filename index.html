@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishv Kraanti Samaaj Foundation | Rural-to-Urban Education Support</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+  html, body { font-family: "Poppins", sans-serif; }
+  body { margin: 0; }
+  .container { max-width: 1280px !important; }
+  @keyframes pageLoaderSpin { to { transform: rotate(360deg); } }
+
+  /* ✅ Desktop (and all screens by default): FULL HEIGHT HERO */
+  .hero-full{
+    min-height: 100vh;           /* full screen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ✅ Mobile: reduce extra space + increase image size */
+  @media (max-width: 640px) {
+    .hero-full{
+      min-height: 68vh !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-inner{
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    .hero-img{
+      width: 280px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .container {
+    max-width: 1280px !important;
+}
+
+
+
+    #heroTitle{
+      font-size: 22px !important;
+      line-height: 1.15 !important;
+      margin-bottom: 8px !important;
+    }
+
+    .hero-btns{ gap: 10px !important; }
+
+    .hero-btns a{ height: 52px !important; }
+  }
+
+  /* Load pop animation */
+  @keyframes popIn {
+    0% { transform: scale(.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop-in { animation: popIn .55s ease-out both; }
+
+  /* Fade up animation */
+  @keyframes fadeUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .fade-up { animation: fadeUp .45s ease-out both; }
+
+  /* Lightbox transitions */
+  #lightbox { opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+  #lightbox.open { opacity: 1; pointer-events: auto; }
+
+  @keyframes slideInRight {
+    0% { transform: translateX(20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideInLeft {
+    0% { transform: translateX(-20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  .slide-right { animation: slideInRight .22s ease both; }
+  .slide-left { animation: slideInLeft .22s ease both; }
+  #lightboxImg { transition: opacity .18s ease; }
+   
+
+    /* Slide animation for lightbox when next/prev */
+    @keyframes slideInRight {
+      0% { transform: translateX(20px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      0% { transform: translateX(-20px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .slide-right { animation: slideInRight .22s ease both; }
+    .slide-left { animation: slideInLeft .22s ease both; }
+
+    #lightboxImg { transition: opacity .18s ease; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+  <div id="pageLoader" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center;transition:opacity 0.35s ease;">
+    <div style="text-align:center;">
+      <img src="image/logo.png" alt="VKS Foundation" style="height:80px;margin-bottom:24px;">
+      <div style="width:48px;height:48px;border:4px solid rgba(249,115,22,0.2);border-top-color:#f97316;border-radius:50%;animation:pageLoaderSpin 0.8s linear infinite;margin:0 auto 16px;"></div>
+      <p style="color:rgba(255,255,255,0.8);font-size:14px;font-family:'Poppins',sans-serif;">Loading...</p>
+    </div>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+
+<!-- ✅ FIX: HERO section - remove extra py that breaks full height -->
+<section class="relative bg-blue-900 text-white overflow-hidden hero-full">
+  <div class="absolute inset-0 opacity-25 bg-[url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80')] bg-cover bg-center"></div>
+
+  <div class="hero-inner relative container mx-auto px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <img id="heroImage" src="image/hero.png" alt="Hero Image"
+        class="hero-img mx-auto w-72 sm:w-96 md:w-[520px] lg:w-[620px] xl:w-[720px] object-contain mb-6 sm:mb-10 opacity-0">
+
+      <div class="max-w-3xl mx-auto mb-5 sm:mb-7">
+        <h1 id="heroTitle" class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight opacity-0"></h1>
+        <p id="heroSub" class="mt-3 text-blue-100 text-sm sm:text-lg opacity-0"></p>
+      </div>
+
+      <div class="hero-btns flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+        <a href="donate.html"
+          class="w-64 h-14 flex items-center justify-center bg-orange-500 text-white text-lg font-bold rounded-xl shadow-lg hover:bg-orange-600 transition duration-300">
+          Sponsor a Student
+        </a>
+        <a href="#programs"
+          class="w-64 h-14 flex items-center justify-center bg-white text-blue-900 text-lg font-bold rounded-xl shadow-lg hover:bg-gray-100 transition duration-300">
+          Explore Programs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- QUICK IMPACT -->
+  <section class="bg-white border-b py-10 sm:py-12 reveal">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center">
+        <div class="p-6 rounded-2xl hover:bg-blue-50 transition border reveal-stagger">
+          <h3 class="text-4xl font-extrabold text-blue-900">100+</h3>
+          <p class="text-gray-600 uppercase tracking-widest text-xs font-bold mt-2">Students Supported</p>
+        </div>
+        <div class="p-6 rounded-2xl hover:bg-orange-50 transition border reveal-stagger">
+          <h3 class="text-4xl font-extrabold text-orange-500">25+</h3>
+          <p class="text-gray-600 uppercase tracking-widest text-xs font-bold mt-2">Volunteers Engaged</p>
+        </div>
+        <div class="p-6 rounded-2xl hover:bg-blue-50 transition border reveal-stagger">
+          <h3 class="text-4xl font-extrabold text-blue-900">10+</h3>
+          <p class="text-gray-600 uppercase tracking-widest text-xs font-bold mt-2">Initiatives Completed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="py-14 sm:py-20 bg-gray-50 reveal">
+    <div class="container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <div class="reveal-stagger">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-blue-900 leading-tight border-l-8 border-orange-500 pl-6">
+          Our Story
+        </h2>
+        <p class="mt-5 text-gray-700 text-base sm:text-lg leading-relaxed">
+          Founded in <b>2020</b> (formally registered in <b>2026</b>) by <b>Bondili Sai Manoj</b> and <b>Prasad Majji</b>,
+          Vishv Kraanti Samaaj Foundation began with one dream:
+          <b>rural children should never be left behind</b> due to lack of resources.
+        </p>
+        <p class="mt-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+          From our beginnings in Andhra Pradesh, we have grown into a movement that guides rural students toward
+          <b>urban education</b>, real-world skills, and <b>financial independence</b>.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <a href="about.html"
+            class="inline-flex justify-center bg-blue-900 text-white px-8 py-4 rounded-xl font-extrabold hover:bg-blue-950">
+            Read More About Us
+          </a>
+          <a href="volunteer.html"
+            class="inline-flex justify-center bg-white border-2 border-blue-900 text-blue-900 px-8 py-4 rounded-xl font-extrabold hover:bg-blue-50">
+            Become a Volunteer
+          </a>
+        </div>
+      </div>
+
+      <div class="relative reveal-stagger">
+        <div class="absolute -top-6 -left-6 w-24 h-24 bg-orange-500 rounded-full opacity-20 animate-pulse"></div>
+        <img class="relative z-10 w-full rounded-3xl shadow-2xl object-cover" src="image/ourstoryimg.jpg" alt="Students">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="py-14 sm:py-20 bg-white reveal">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 sm:mb-12 reveal-stagger">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-900">Programs That Create Change</h2>
+        <p class="text-gray-600 mt-3 max-w-3xl mx-auto">
+          We focus on measurable outcomes—education access, skill readiness, and long-term financial stability.
+        </p>
+        <div class="h-1 w-24 bg-orange-500 mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+        <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition border reveal-stagger">
+          <img class="w-full h-52 object-cover" src="image/rural-to-urban-education-bridge.jpg" alt="Education Bridge">
+          <div class="p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-blue-900 text-white grid place-items-center">
+                <i class="fa-solid fa-school"></i>
+              </span>
+              <h3 class="text-xl font-extrabold text-blue-900">Rural-to-Urban Education Bridge</h3>
+            </div>
+            <p class="text-gray-600 mb-5">
+              Scholarships, mentorship and logistical support to help rural students study in urban schools & colleges.
+            </p>
+            <p class="text-sm text-gray-500"><b>Target:</b> 7–22 yrs • <b>Status:</b> Ongoing</p>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition border reveal-stagger">
+          <img class="w-full h-52 object-cover" src="image/ngo-skill-development-workshop.jpg" alt="Skill Workshops">
+          <div class="p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-500 text-white grid place-items-center">
+                <i class="fa-solid fa-laptop-code"></i>
+              </span>
+              <h3 class="text-xl font-extrabold text-blue-900">Skill Development Workshops</h3>
+            </div>
+            <p class="text-gray-600 mb-5">
+              Computer literacy, communication skills and career readiness workshops for modern opportunities.
+            </p>
+            <p class="text-sm text-gray-500"><b>Target:</b> 15–25 yrs • <b>Status:</b> Ongoing</p>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition border reveal-stagger">
+          <img class="w-full h-52 object-cover" src="image/financial-independence-training.jpg" alt="Financial Literacy">
+          <div class="p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-blue-900 text-white grid place-items-center">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </span>
+              <h3 class="text-xl font-extrabold text-blue-900">Financial Literacy & Stability</h3>
+            </div>
+            <p class="text-gray-600 mb-5">
+              Guidance on savings, entrepreneurship and career planning to ensure long-term financial independence.
+            </p>
+            <p class="text-sm text-gray-500"><b>Target:</b> Rural college students • <b>Status:</b> Ongoing</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 reveal-stagger">
+        <a href="program.html"
+          class="inline-flex bg-blue-900 text-white px-10 py-4 rounded-xl font-extrabold hover:bg-blue-950">
+          View All Programs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="py-14 sm:py-20 bg-gray-50 reveal">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-sm border relative reveal-stagger">
+        <i class="fas fa-quote-left text-orange-400 text-5xl absolute -top-6 left-8 opacity-60"></i>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-blue-900 mb-5">A Student’s Journey Can Change a Whole Family</h3>
+        <p class="text-lg md:text-2xl leading-relaxed italic text-gray-800">
+          “This NGO gave me the chance to study in Sydney. Today, I am financially independent and supporting my family and other students.”
+        </p>
+        <div class="mt-7 flex items-center gap-4">
+          <div class="w-14 h-14 bg-gray-200 rounded-full border-2 border-orange-500"></div>
+          <div>
+            <p class="font-extrabold text-blue-900">Narasimha</p>
+            <p class="text-gray-600 text-sm italic">Alumni • Education Bridge Program</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEERS -->
+  <section class="py-14 sm:py-20 bg-white reveal">
+    <div class="container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <div class="reveal-stagger">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-900">Powered by Volunteers</h2>
+        <p class="text-gray-600 mt-4 text-lg">
+          Our volunteers are the backbone of our mission—mentoring, organizing workshops, and helping students grow with confidence.
+        </p>
+
+        <div class="mt-6 space-y-4">
+          <div class="bg-gray-50 border rounded-2xl p-5 reveal-stagger">
+            <p class="font-extrabold text-blue-900">CA Shareesh Gadde — Mentor</p>
+            <p class="text-gray-600 text-sm mt-1">Guides rural students through their academic journey.</p>
+          </div>
+          <div class="bg-gray-50 border rounded-2xl p-5 reveal-stagger">
+            <p class="font-extrabold text-blue-900">Mr. Gopi Krishna — Mentor</p>
+            <p class="text-gray-600 text-sm mt-1">Organizes workshops and ensures smooth program execution.</p>
+          </div>
+        </div>
+
+        <a href="volunteer.html"
+          class="inline-flex mt-8 bg-orange-500 text-white px-10 py-4 rounded-xl font-extrabold hover:bg-orange-600 shadow-md">
+          Join as Volunteer
+        </a>
+      </div>
+
+      <div class="relative reveal-stagger">
+        <img class="rounded-3xl shadow-2xl w-full object-cover" src="image/vks-mentors-volunteers-action.jpg" alt="Volunteer">
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE CTA -->
+  <section class="bg-blue-900 text-white py-12 sm:py-14 reveal">
+    <div class="container mx-auto px-4 sm:px-6 text-center max-w-4xl reveal-stagger">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Help a Rural Student Reach Their Potential</h2>
+      <p class="mt-4 text-blue-100 text-lg">Your donation supports scholarships, skill workshops, and financial literacy guidance.</p>
+      <div class="mt-7 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+        <a href="donate.html" class="bg-orange-500 px-10 py-4 rounded-xl font-extrabold hover:bg-orange-600 shadow-lg">Donate Now</a>
+        <a href="contact.html" class="bg-white text-blue-900 px-10 py-4 rounded-xl font-extrabold hover:bg-gray-100 shadow-lg">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="py-14 sm:py-20 bg-gray-50 reveal">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 sm:mb-12 reveal-stagger">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-900">Moments That Matter</h2>
+        <p class="text-gray-600 mt-3">Scholarships • Workshops • Awareness Drives • Student Interactions</p>
+        <div class="h-1 w-24 bg-orange-500 mx-auto mt-6"></div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button class="gallery-item group relative overflow-hidden rounded-2xl reveal-stagger">
+          <img class="h-36 sm:h-44 md:h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+               src="image/img1.jpg" data-full="image/img1.jpg" data-caption="Scholarship support moment" alt="Gallery 1">
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></span>
+        </button>
+
+        <button class="gallery-item group relative overflow-hidden rounded-2xl reveal-stagger">
+          <img class="h-36 sm:h-44 md:h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+               src="image/img.jpg" data-full="image/img.jpg" data-caption="Workshop in progress" alt="Gallery 2">
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></span>
+        </button>
+
+        <button class="gallery-item group relative overflow-hidden rounded-2xl reveal-stagger">
+          <img class="h-36 sm:h-44 md:h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+               src="image/img2.jpg" data-full="image/img2.jpg" data-caption="Student interaction" alt="Gallery 3">
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></span>
+        </button>
+
+        <button class="gallery-item group relative overflow-hidden rounded-2xl reveal-stagger">
+          <img class="h-36 sm:h-44 md:h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+               src="image/img3.jpg" data-full="image/img3.jpg" data-caption="Awareness drive" alt="Gallery 4">
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></span>
+        </button>
+      </div>
+
+      <div class="text-center mt-10 reveal-stagger">
+        <a href="gallery.html"
+          class="inline-flex bg-white border-2 border-blue-900 text-blue-900 px-10 py-4 rounded-xl font-extrabold hover:bg-blue-50">
+          View Full Gallery
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-[999]">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-black/80"></div>
+
+    <div class="relative h-full w-full flex items-center justify-center p-4">
+      <button id="lightboxClose"
+        class="absolute top-5 right-5 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <button id="lightboxPrev"
+        class="absolute left-4 md:left-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <button id="lightboxNext"
+        class="absolute right-4 md:right-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="max-w-5xl w-full">
+        <img id="lightboxImg"
+          class="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl bg-black"
+          src="" alt="Full image">
+        <p id="lightboxCaption" class="text-white/90 text-center mt-4 text-sm md:text-base"></p>
+        <p id="lightboxCounter" class="text-white/60 text-center mt-1 text-xs"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="includes/load.js"></script>
+  <script>
+    // -------------------------
+    // HERO POP + TEXT SLIDES (ON LOAD)
+    // -------------------------
+    const heroImage = document.getElementById("heroImage");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSub = document.getElementById("heroSub");
+
+    const heroSlides = [
+      { title: "Rural to Urban Education Bridge", sub: "Supporting students from villages to access quality education in cities." },
+      { title: "Skills for Tomorrow", sub: "Workshops in digital literacy, communication, and career readiness." },
+      { title: "Financial Independence", sub: "Guidance on savings, entrepreneurship, and long-term stability." }
+    ];
+
+    function showHeroSlide(i) {
+      const slide = heroSlides[i];
+      heroTitle.classList.remove("fade-up");
+      heroSub.classList.remove("fade-up");
+      heroTitle.style.opacity = "0";
+      heroSub.style.opacity = "0";
+
+      heroTitle.textContent = slide.title;
+      heroSub.textContent = slide.sub;
+
+      setTimeout(() => {
+        heroTitle.style.opacity = "1";
+        heroSub.style.opacity = "1";
+        heroTitle.classList.add("fade-up");
+        heroSub.classList.add("fade-up");
+      }, 80);
+    }
+
+    window.addEventListener("load", () => {
+      heroImage.style.opacity = "1";
+      heroImage.classList.add("pop-in");
+
+      let idx = 0;
+      showHeroSlide(idx);
+      setInterval(() => {
+        idx = (idx + 1) % heroSlides.length;
+        showHeroSlide(idx);
+      }, 2600);
+    });
+
+    // -------------------------
+    // SCROLL REVEAL + STAGGER (ALL SECTIONS)
+    // -------------------------
+    const revealTargets = document.querySelectorAll(".reveal, section, footer");
+
+    revealTargets.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(14px)";
+      el.style.transition = "opacity 650ms ease, transform 650ms ease";
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        // Stagger children
+        const kids = entry.target.querySelectorAll(".reveal-stagger");
+        kids.forEach((k, i) => {
+          k.style.opacity = "0";
+          k.style.transform = "translateY(14px)";
+          k.style.transition = "opacity 650ms ease, transform 650ms ease";
+          setTimeout(() => {
+            k.style.opacity = "1";
+            k.style.transform = "translateY(0)";
+          }, 90 * i);
+        });
+
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(el => io.observe(el));
+
+    // -------------------------
+    // GALLERY LIGHTBOX MODAL + SLIDE ANIMATION on Prev/Next
+    // -------------------------
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const btnClose = document.getElementById("lightboxClose");
+    const btnPrev = document.getElementById("lightboxPrev");
+    const btnNext = document.getElementById("lightboxNext");
+    const backdrop = document.getElementById("lightboxBackdrop");
+
+    const galleryImages = Array.from(document.querySelectorAll("#galleryGrid img"));
+    let currentIndex = 0;
+
+    function openLightbox(index, direction = "right") {
+      currentIndex = index;
+      const img = galleryImages[currentIndex];
+      const fullSrc = img.dataset.full || img.src;
+      const caption = img.dataset.caption || img.alt || "";
+
+      // open
+      lightbox.classList.add("open");
+      document.body.classList.add("overflow-hidden");
+
+      // animate direction
+      lightboxImg.classList.remove("slide-left", "slide-right");
+      lightboxImg.style.opacity = "0";
+
+      setTimeout(() => {
+        lightboxImg.src = fullSrc;
+        lightboxCaption.textContent = caption;
+        lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+
+        lightboxImg.style.opacity = "1";
+        lightboxImg.classList.add(direction === "left" ? "slide-left" : "slide-right");
+      }, 120);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("overflow-hidden");
+      lightboxImg.src = "";
+    }
+
+    function showNext() {
+      const next = (currentIndex + 1) % galleryImages.length;
+      openLightbox(next, "right");
+    }
+
+    function showPrev() {
+      const prev = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      openLightbox(prev, "left");
+    }
+
+    // Open on image click
+    galleryImages.forEach((img, idx) => {
+      img.addEventListener("click", (e) => {
+        e.preventDefault();
+        openLightbox(idx, "right");
+      });
+    });
+
+    btnClose.addEventListener("click", closeLightbox);
+    backdrop.addEventListener("click", closeLightbox);
+    btnNext.addEventListener("click", showNext);
+    btnPrev.addEventListener("click", showPrev);
+
+    // Keyboard controls
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") showNext();
+      if (e.key === "ArrowLeft") showPrev();
+    });
+
+    // Swipe support (mobile)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    lightbox.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) showNext(); else showPrev();
+      }
+    }, { passive: true });
+
+    // Start closed
+    closeLightbox();
+  </script>
+</body>
+</html>
